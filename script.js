@@ -335,7 +335,7 @@ function swapConv(id) {
   const f = document.getElementById(id + '-from'), t = document.getElementById(id + '-to');
   [f.value, t.value] = [t.value, f.value]; doConv(id);}
 
-// REAL CURRENCY CONVERTER (Free API - No Key)
+// CURRENCY CONVERTER
 // ================================================
 let currencyRates = {};
 async function loadCurrencyRates() {
