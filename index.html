@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcPro — Multi-Tool Calculator</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div style="display:flex; width:100vw; height:100vh;">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <h1>⬡ CalcPro</h1>
+        <span>Multi-Tool Suite</span>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Calculator</div>
+        <div class="nav-item active" onclick="show('std')" id="nav-std"><span class="nav-icon">🔢</span>Standard</div>
+        <div class="nav-item" onclick="show('sci')" id="nav-sci"><span class="nav-icon">🔬</span>Scientific</div>
+        <div class="nav-item" onclick="show('graph')" id="nav-graph"><span class="nav-icon">📈</span>Graphing</div>
+        <div class="nav-item" onclick="show('prog')" id="nav-prog"><span class="nav-icon">💻</span>Programmer</div>
+        <div class="nav-item" onclick="show('date')" id="nav-date"><span class="nav-icon">📅</span>Date Calculation
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Converter</div>
+        <div class="nav-item" onclick="show('currency')" id="nav-currency"><span class="nav-icon">💱</span>Currency
+        </div>
+        <div class="nav-item" onclick="show('volume')" id="nav-volume"><span class="nav-icon">🧊</span>Volume</div>
+        <div class="nav-item" onclick="show('length')" id="nav-length"><span class="nav-icon">📏</span>Length</div>
+        <div class="nav-item" onclick="show('weight')" id="nav-weight"><span class="nav-icon">⚖️</span>Weight & Mass
+        </div>
+        <div class="nav-item" onclick="show('temp')" id="nav-temp"><span class="nav-icon">🌡️</span>Temperature</div>
+        <div class="nav-item" onclick="show('energy')" id="nav-energy"><span class="nav-icon">⚡</span>Energy</div>
+        <div class="nav-item" onclick="show('area')" id="nav-area"><span class="nav-icon">⬜</span>Area</div>
+        <div class="nav-item" onclick="show('speed')" id="nav-speed"><span class="nav-icon">🚀</span>Speed</div>
+        <div class="nav-item" onclick="show('time')" id="nav-time"><span class="nav-icon">⏱️</span>Time</div>
+        <div class="nav-item" onclick="show('power')" id="nav-power"><span class="nav-icon">🔋</span>Power</div>
+        <div class="nav-item" onclick="show('data')" id="nav-data"><span class="nav-icon">💾</span>Data</div>
+        <div class="nav-item" onclick="show('pressure')" id="nav-pressure"><span class="nav-icon">🔵</span>Pressure
+        </div>
+        <div class="nav-item" onclick="show('angle')" id="nav-angle"><span class="nav-icon">📐</span>Angle</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main">
+
+      <!-- STANDARD -->
+      <div id="std" class="section active">
+        <div class="section-header">
+          <h2>Standard Calculator</h2>
+          <p>Basic arithmetic · keyboard supported</p>
+        </div>
+        <div class="calc-display">
+          <div class="expr" id="std-expr"></div>
+          <div class="result" id="std-result">0</div>
+        </div>
+        <div class="keypad grid-4">
+          <button class="btn clr" onclick="stdA('clear')">C</button>
+          <button class="btn fn" onclick="stdA('sign')">+/−</button>
+          <button class="btn fn" onclick="stdA('percent')">%</button>
+          <button class="btn op" onclick="stdA('op','/')">÷</button>
+          <button class="btn" onclick="stdA('num','7')">7</button>
+          <button class="btn" onclick="stdA('num','8')">8</button>
+          <button class="btn" onclick="stdA('num','9')">9</button>
+          <button class="btn op" onclick="stdA('op','*')">×</button>
+          <button class="btn" onclick="stdA('num','4')">4</button>
+          <button class="btn" onclick="stdA('num','5')">5</button>
+          <button class="btn" onclick="stdA('num','6')">6</button>
+          <button class="btn op" onclick="stdA('op','-')">−</button>
+          <button class="btn" onclick="stdA('num','1')">1</button>
+          <button class="btn" onclick="stdA('num','2')">2</button>
+          <button class="btn" onclick="stdA('num','3')">3</button>
+          <button class="btn op" onclick="stdA('op','+')">+</button>
+          <button class="btn fn" onclick="stdA('del')">DEL</button>
+          <button class="btn" onclick="stdA('num','0')">0</button>
+          <button class="btn" onclick="stdA('dot')">.</button>
+          <button class="btn eq" onclick="stdA('equal')">=</button>
+        </div>
+      </div>
+
+      <!-- SCIENTIFIC -->
+      <div id="sci" class="section">
+        <div class="section-header">
+          <h2>Scientific Calculator</h2>
+          <p>Advanced math functions</p>
+        </div>
+        <div class="calc-display">
+          <div class="expr" id="sci-expr"></div>
+          <div class="result" id="sci-result">0</div>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-pill" id="sci-deg" onclick="sciMode('deg')">DEG</div>
+          <div class="toggle-pill active" id="sci-rad" onclick="sciMode('rad')">RAD</div>
+        </div>
+        <div class="keypad grid-4" style="font-size:0.82rem;">
+          <button class="btn fn" onclick="sciA('sin')">sin</button>
+          <button class="btn fn" onclick="sciA('cos')">cos</button>
+          <button class="btn fn" onclick="sciA('tan')">tan</button>
+          <button class="btn clr" onclick="sciA('clear')">C</button>
+          <button class="btn fn" onclick="sciA('asin')">sin⁻¹</button>
+          <button class="btn fn" onclick="sciA('acos')">cos⁻¹</button>
+          <button class="btn fn" onclick="sciA('atan')">tan⁻¹</button>
+          <button class="btn fn" onclick="sciA('del')">DEL</button>
+          <button class="btn fn" onclick="sciA('log')">log</button>
+          <button class="btn fn" onclick="sciA('ln')">ln</button>
+          <button class="btn fn" onclick="sciA('exp')">eˣ</button>
+          <button class="btn op" onclick="sciA('op','/')">÷</button>
+          <button class="btn fn" onclick="sciA('pow')">xʸ</button>
+          <button class="btn fn" onclick="sciA('sq')">x²</button>
+          <button class="btn fn" onclick="sciA('sqrt')">√x</button>
+          <button class="btn op" onclick="sciA('op','*')">×</button>
+          <button class="btn fn" onclick="sciA('pi')">π</button>
+          <button class="btn fn" onclick="sciA('e')">e</button>
+          <button class="btn fn" onclick="sciA('abs')">|x|</button>
+          <button class="btn op" onclick="sciA('op','-')">−</button>
+          <button class="btn fn" onclick="sciA('inv')">1/x</button>
+          <button class="btn fn" onclick="sciA('fact')">n!</button>
+          <button class="btn fn" onclick="sciA('percent')">%</button>
+          <button class="btn op" onclick="sciA('op','+')">+</button>
+          <button class="btn fn" onclick="sciA('paren','(')"> ( </button>
+          <button class="btn" onclick="sciA('num','0')">0</button>
+          <button class="btn fn" onclick="sciA('paren',')')"> ) </button>
+          <button class="btn eq" onclick="sciA('equal')">=</button>
+          <button class="btn" onclick="sciA('num','7')">7</button>
+          <button class="btn" onclick="sciA('num','8')">8</button>
+          <button class="btn" onclick="sciA('num','9')">9</button>
+          <button class="btn fn" onclick="sciA('sign')">+/−</button>
+          <button class="btn" onclick="sciA('num','4')">4</button>
+          <button class="btn" onclick="sciA('num','5')">5</button>
+          <button class="btn" onclick="sciA('num','6')">6</button>
+          <button class="btn fn" onclick="sciA('dot')">.</button>
+          <button class="btn" onclick="sciA('num','1')">1</button>
+          <button class="btn" onclick="sciA('num','2')">2</button>
+          <button class="btn" onclick="sciA('num','3')">3</button>
+          <button class="btn fn" onclick="sciA('cbrt')">∛x</button>
+        </div>
+      </div>
+
+      <!-- GRAPHING -->
+      <div id="graph" class="section">
+        <div class="section-header">
+          <h2>Graphing Calculator</h2>
+          <p>Plot any mathematical function</p>
+        </div>
+        <div class="graph-container">
+          <div class="graph-fn-row">
+            <span class="graph-fn-label">f(x) =</span>
+            <input id="graph-fn" class="graph-input" value="Math.sin(x)" placeholder="e.g. Math.sin(x)"
+              onkeydown="if(event.key==='Enter')plotGraph()">
+            <button class="graph-plot-btn" onclick="plotGraph()">Plot</button>
+          </div>
+          <canvas id="graphCanvas" width="460" height="290"></canvas>
+          <div class="graph-controls">
+            <button class="g-ctrl" onclick="graphZoom(0.7)">＋ Zoom In</button>
+            <button class="g-ctrl" onclick="graphZoom(1.43)">− Zoom Out</button>
+            <button class="g-ctrl" onclick="graphReset()">⟲ Reset</button>
+            <span style="font-size:0.72rem; color:var(--muted); margin-left:auto; font-family:var(--font-mono);">x:
+              <span id="graph-range">−10 to 10</span></span>
+          </div>
+          <div class="graph-hint">
+            <p><code>Math.sin(x)</code> · <code>Math.cos(x)</code> · <code>Math.tan(x)</code> · <code>x**2</code> ·
+              <code>Math.sqrt(x)</code> · <code>Math.log(x)</code> · <code>Math.abs(x)</code> · <code>1/x</code>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRAMMER -->
+      <div id="prog" class="section">
+        <div class="section-header">
+          <h2>Programmer Calculator</h2>
+          <p>Base conversion · bitwise operations</p>
+        </div>
+        <div class="prog-display">
+          <div class="prog-base-row">
+            <button class="base-toggle" id="bt-hex" onclick="progBase('HEX')">HEX</button>
+            <button class="base-toggle active" id="bt-dec" onclick="progBase('DEC')">DEC</button>
+            <button class="base-toggle" id="bt-oct" onclick="progBase('OCT')">OCT</button>
+            <button class="base-toggle" id="bt-bin" onclick="progBase('BIN')">BIN</button>
+          </div>
+          <div class="prog-expr" id="prog-expr"></div>
+          <div class="prog-row"><span class="prog-base-label hex-color">HEX</span><span class="prog-base-val hex-color"
+              id="prog-hex">0</span></div>
+          <div class="prog-row"><span class="prog-base-label dec-color">DEC</span><span class="prog-base-val dec-color"
+              id="prog-dec">0</span></div>
+          <div class="prog-row"><span class="prog-base-label oct-color">OCT</span><span class="prog-base-val oct-color"
+              id="prog-oct">0</span></div>
+          <div class="prog-row"><span class="prog-base-label bin-color">BIN</span><span class="prog-base-val bin-color"
+              id="prog-bin">0</span></div>
+        </div>
+        <div class="keypad grid-4" id="prog-keypad"></div>
+      </div>
+
+      <!-- DATE CALCULATION -->
+      <div id="date" class="section">
+        <div class="section-header">
+          <h2>Date Calculation</h2>
+          <p>Difference between dates or date math</p>
+        </div>
+        <div class="date-card">
+          <div class="date-tabs">
+            <div class="date-tab active" id="dt-tab-diff" onclick="dateTab('diff')">Date Difference</div>
+            <div class="date-tab" id="dt-tab-add" onclick="dateTab('add')">Add / Subtract</div>
+          </div>
+          <div id="dt-diff">
+            <div class="dfield"><label>Start Date</label><input type="date" id="dt-s1"></div>
+            <div class="dfield"><label>End Date</label><input type="date" id="dt-e1"></div>
+            <button class="date-calc-btn" onclick="calcDiff()">Calculate Difference</button>
+          </div>
+          <div id="dt-add" style="display:none;">
+            <div class="dfield"><label>Start Date</label><input type="date" id="dt-s2"></div>
+            <div class="dfield">
+              <label>Operation</label>
+              <select id="dt-op">
+                <option value="1">Add</option>
+                <option value="-1">Subtract</option>
+              </select>
+            </div>
+            <div class="grid3">
+              <div class="dfield"><label>Years</label><input type="number" id="dt-y" value="0" min="0"></div>
+              <div class="dfield"><label>Months</label><input type="number" id="dt-m" value="0" min="0"></div>
+              <div class="dfield"><label>Days</label><input type="number" id="dt-d" value="0" min="0"></div>
+            </div>
+            <button class="date-calc-btn" onclick="calcAdd()">Calculate Result</button>
+          </div>
+          <div class="date-result" id="date-result" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- CURRENCY (Real API) -->
+      <div id="currency" class="section">
+        <div class="section-header">
+          <h2>Currency Converter</h2>
+          <p>Real-time rates • Free API</p>
+        </div>
+        <div id="cv-currency"></div>
+      </div>
+
+      <!-- OTHER CONVERTERS -->
+      <div id="volume" class="section">
+        <div class="section-header">
+          <h2>Volume Converter</h2>
+        </div>
+        <div id="cv-volume"></div>
+      </div>
+      <div id="length" class="section">
+        <div class="section-header">
+          <h2>Length Converter</h2>
+        </div>
+        <div id="cv-length"></div>
+      </div>
+      <div id="weight" class="section">
+        <div class="section-header">
+          <h2>Weight & Mass Converter</h2>
+        </div>
+        <div id="cv-weight"></div>
+      </div>
+      <div id="temp" class="section">
+        <div class="section-header">
+          <h2>Temperature Converter</h2>
+        </div>
+        <div id="cv-temp"></div>
+      </div>
+      <div id="energy" class="section">
+        <div class="section-header">
+          <h2>Energy Converter</h2>
+        </div>
+        <div id="cv-energy"></div>
+      </div>
+      <div id="area" class="section">
+        <div class="section-header">
+          <h2>Area Converter</h2>
+        </div>
+        <div id="cv-area"></div>
+      </div>
+      <div id="speed" class="section">
+        <div class="section-header">
+          <h2>Speed Converter</h2>
+        </div>
+        <div id="cv-speed"></div>
+      </div>
+      <div id="time" class="section">
+        <div class="section-header">
+          <h2>Time Converter</h2>
+        </div>
+        <div id="cv-time"></div>
+      </div>
+      <div id="power" class="section">
+        <div class="section-header">
+          <h2>Power Converter</h2>
+        </div>
+        <div id="cv-power"></div>
+      </div>
+      <div id="data" class="section">
+        <div class="section-header">
+          <h2>Data Converter</h2>
+        </div>
+        <div id="cv-data"></div>
+      </div>
+      <div id="pressure" class="section">
+        <div class="section-header">
+          <h2>Pressure Converter</h2>
+        </div>
+        <div id="cv-pressure"></div>
+      </div>
+      <div id="angle" class="section">
+        <div class="section-header">
+          <h2>Angle Converter</h2>
+        </div>
+        <div id="cv-angle"></div>
+      </div>
+      <footer class="hub-footer">
+        <p>Created by <span>Arbaz Khan</span></p>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
